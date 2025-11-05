@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omnitrix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="omnitrix-container">
+        <div class="omnitrix" id="omnitrixCore">
+            
+            <div class="inner-dial" id="innerDial">
+                
+                <div class="hourglass" id="hourglass"></div>
+                
+                <div class="alien-core-display" id="alienCoreDisplay">
+                    <div class="alien-slides" id="alienSlides">
+                        </div>
+                </div>
+            </div>
+
+            <div class="dot d1"></div>
+            <div class="dot d2"></div>
+            <div class="dot d3"></div>
+            <div class="dot d4"></div>
+        </div>
+    </div>
+
+    <div class="transform-button-container">
+        <button id="transformButton">Transformar</button>
+    </div>
+
+    <div class="transform-overlay" id="transformOverlay">
+        <div class="flash-effect" id="flashEffect"></div>
+        <video id="transformVideo" playsinline></video>
+        <img src="" alt="Alien Transformado" id="transformedAlienImg">
+        <button id="closeOverlayButton">X</button>
+    </div>
+
+
+    <audio id="omnitrixSound" src="sounds/omnitrix-scroll.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

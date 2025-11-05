@@ -1,0 +1,348 @@
+body {
+    background-color: #111;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    overflow: hidden; /* Impede barras de rolagem */
+    
+    /* --- NOVO: Centralização de Tela Cheia --- */
+    display: flex;
+    flex-direction: column; /* Empilha os itens verticalmente */
+    justify-content: center; /* Centraliza verticalmente */
+    align-items: center;     /* Centraliza horizontalmente */
+    height: 100vh;           /* Ocupa 100% da altura da tela */
+    margin: 0;               /* Remove margens padrão */
+    padding: 0;              /* Remove preenchimentos padrão */
+    gap: 30px;               /* Adiciona um espaço de 30px entre o relógio e o botão */
+}
+
+/* --- O Omnitrix --- */
+.omnitrix-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* A propriedade 'padding-top: 50px;' foi removida daqui */
+}
+
+.omnitrix {
+    width: 250px; /* Aumentei um pouco o tamanho */
+    height: 250px;
+    background: #222;
+    border-radius: 50%;
+    border: 10px solid #000;
+    box-shadow: inset 0 0 10px #000, 0 0 20px #0f0;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.omnitrix:hover {
+    transform: scale(1.05);
+    box-shadow: inset 0 0 15px #000, 0 0 40px #0f0;
+}
+
+/* O mostrador interno (começa cinza) */
+.inner-dial {
+    width: 150px; /* Aumentado */
+    height: 150px; /* Aumentado */
+    background: #333;
+    border: 8px solid #444;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: background-color 0.5s ease;
+    overflow: hidden; /* Garante que a imagem do alien não vaze */
+}
+
+/* Quando o Omnitrix está ATIVO */
+.inner-dial.active {
+    background: #0f0; /* Fundo fica verde */
+    border-color: #333;
+    box-shadow: 0 0 20px #0f0;
+}
+@keyframes omniGlow {
+    0% {
+        box-shadow: 0 0 20px #0f0;
+    }
+    50% {
+        /* Brilho mais intenso e ligeiramente mais claro no meio da animação */
+        box-shadow: 0 0 60px #5f5, 0 0 30px #0f0;
+    }
+    100% {
+        box-shadow: 0 0 20px #0f0;
+    }
+}
+
+/* NOVA ADIÇÃO: Classe de Efeito
+  O JS vai adicionar esta classe para disparar a animação
+*/
+.glow-effect {
+    /* Duração de 0.3s para combinar com a troca do slide */
+    animation: omniGlow 0.3s ease-in-out;
+}
+
+/* Os quatro pontos verdes */
+.dot {
+    width: 35px; /* Aumentado */
+    height: 35px; /* Aumentado */
+    background: #0f0;
+    border-radius: 50%;
+    position: absolute;
+    border: 3px solid #111;
+}
+.d1 { top: 15px; left: 50%; transform: translateX(-50%); }
+.d2 { bottom: 15px; left: 50%; transform: translateX(-50%); }
+.d3 { left: 15px; top: 50%; transform: translateY(-50%); }
+.d4 { right: 15px; top: 50%; transform: translateY(-50%); }
+
+/* A Ampulheta (agora verde, como na sua imagem) */
+.hourglass {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+}
+
+/* Triângulo de cima */
+.hourglass::before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 35px solid transparent;
+    border-right: 35px solid transparent;
+    border-bottom: 60px solid #0f0; /* Cor verde */
+    top: -60px;
+    left: -35px;
+}
+
+/* Triângulo de baixo */
+.hourglass::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 35px solid transparent;
+    border-right: 35px solid transparent;
+    border-top: 60px solid #0f0; /* Cor verde */
+    top: 0px;
+    left: -35px;
+}
+
+/* --- NOVO: Onde o Alien Aparece (Dentro do Relógio) --- */
+.alien-core-display {
+    display: none; /* Começa escondido */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.alien-core-display img {
+    max-width: 100px; /* Tamanho da imagem do alien */
+    max-height: 100px;
+    object-fit: contain;
+}
+
+.alien-core-display h2 {
+    font-size: 1rem; /* Tamanho do nome */
+    color: #000; /* Nome em preto para contrastar com o fundo verde */
+    margin: 5px 0 0 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+.alien-slides {
+    display: flex; /* Coloca os itens lado a lado */
+    height: 100%;
+    transition: transform 0.3s ease-in-out; /* Animação de slide */
+}
+
+.alien-slide-item {
+    flex-shrink: 0; /* Impede que as imagens encolham */
+    width: 100%; /* Cada slide ocupa 100% da largura do contêiner */
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.alien-slide-item img {
+    max-width: 110px;
+    max-height: 110px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px rgba(0,255,0,0.5)); /* Adiciona um brilho sutil ao alien */
+}
+.transform-button-container {
+    text-align: center;
+    /* A propriedade 'margin-top: 40px;' foi removida daqui */
+}
+
+#transformButton {
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #000;
+    background: #0f0; /* Cor verde do Omnitrix */
+    border: 3px solid #5f5;
+    border-radius: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 0 20px #0f0;
+    transition: all 0.2s ease;
+}
+
+#transformButton:hover {
+    background: #fff;
+    color: #0f0;
+    box-shadow: 0 0 30px #0f0, 0 0 10px #fff;
+}
+
+/* --- NOVO: Estilo da Tela de Transformação --- */
+.transform-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.9); /* Fundo preto semi-transparente */
+    display: none; /* Começa escondido */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Imagem do alien em tela cheia */
+#transformedAlienImg {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 30px #0f0);
+}
+
+/* Botão de fechar */
+#closeOverlayButton {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 2rem;
+    color: #fff;
+    background: transparent;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#closeOverlayButton:hover {
+    color: #0f0;
+    border-color: #0f0;
+    transform: scale(1.1);
+}
+
+/* Efeito de flash */
+.flash-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0f0;
+    opacity: 0;
+    z-index: 1001; /* Fica acima de tudo, até da imagem */
+    pointer-events: none; /* Permite clicar através dele */
+}
+
+/* Animação de flash */
+@keyframes screenFlash {
+    0% { opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { opacity: 0; }
+}
+
+/* Classe que o JS vai adicionar */
+.flash-effect.active {
+    animation: screenFlash 0.5s ease-out;
+}
+.transform-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000; /* Fundo preto sólido fica melhor com vídeo */
+    display: none; 
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    overflow: hidden; /* Garante que nada vaze */
+}
+
+/* NOVO: Estilo do Player de Vídeo */
+#transformVideo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Faz o vídeo cobrir a tela inteira */
+    display: none; /* Começa escondido */
+    z-index: 1001; /* Fica abaixo da imagem final e do botão */
+}
+
+/* Imagem do alien em tela cheia */
+#transformedAlienImg {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 30px #0f0);
+    display: none; /* Também começa escondida */
+    z-index: 1002; /* Fica acima do vídeo */
+}
+
+/* Botão de fechar */
+#closeOverlayButton {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 2rem;
+    color: #fff;
+    background: transparent;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 1003; /* Fica acima de tudo */
+}
+
+#closeOverlayButton:hover {
+    color: #0f0;
+    border-color: #0f0;
+    transform: scale(1.1);
+}
+
+/* Efeito de flash */
+.flash-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0f0;
+    opacity: 0;
+    z-index: 1004; /* Fica acima de TUDO, até do botão */
+    pointer-events: none;
+}
